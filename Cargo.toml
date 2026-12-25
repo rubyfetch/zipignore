@@ -23,3 +23,5 @@ build-linux = "cargo build --release --target x86_64-unknown-linux-gnu"
 publish-homebrew = "bash scripts/publish-homebrew.sh"
 publish-apt-linux = "bash scripts/publish-apt-linux.sh"
 publish-scoop = "powershell -ExecutionPolicy Bypass -File scripts/publish-scoop.ps1"
+
+add-macos = "sudo install -m 755 'target/aarch64-apple-darwin/release/zipignore' '/usr/local/bin/zipignore'"
