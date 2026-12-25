@@ -1,0 +1,25 @@
+[package]
+name = "zipignore"
+version = "0.1.0"
+edition = "2024"
+description = "Create archives using gitignore-style rules"
+license = "MIT"
+
+[[bin]]
+name = "zipignore"
+path = "src/main.rs"
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+ignore = "0.4"
+zip = "0.6.6"
+tar = "0.4"
+
+[package.metadata.scripts]
+build-windows = "cargo build --release --target x86_64-pc-windows-msvc"
+build-macos = "cargo build --release --target aarch64-apple-darwin"
+build-linux = "cargo build --release --target x86_64-unknown-linux-gnu"
+
+publish-homebrew = "bash scripts/publish-homebrew.sh"
+publish-apt-linux = "bash scripts/publish-apt-linux.sh"
+publish-scoop = "powershell -ExecutionPolicy Bypass -File scripts/publish-scoop.ps1"
